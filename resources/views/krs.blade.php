@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Kartu Rencana Studi (KRS) Online - SIAKAD Enterprise</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass-acrylic {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.08);
+    }
+    .glass-sidebar {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.08);
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(0, 85, 165, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-800 relative min-h-screen overflow-x-hidden select-none bg-slate-100">
+
+  <!-- Background Wallpaper Kaca Perpustakaan -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+    <img alt="Perpustakaan Universitas Modern" class="w-full h-full object-cover filter blur-[6px] scale-105 brightness-[1.02]" 
+         src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1920&auto=format&fit=crop">
+    <div class="absolute inset-0 bg-white/20 backdrop-brightness-105"></div>
+  </div>
+
+  <div class="relative z-10 flex min-h-screen p-4 lg:p-6 gap-6 max-w-[1720px] mx-auto">
+    
+    <!-- Dock Navigasi Kiri Mahasiswa -->
+    <aside class="w-[74px] shrink-0 sticky top-6 z-30">
+      <div class="glass-sidebar rounded-[32px] py-6 px-3 flex flex-col items-center justify-between min-h-[calc(100vh-3rem)]">
+        <div class="flex flex-col items-center gap-6 w-full">
+          <!-- Tombol Home / Portal SSO -->
+          <a href="/portal" class="w-11 h-11 rounded-2xl flex items-center justify-center text-slate-600 hover:text-[#0055A5] hover:bg-white/60 transition cursor-pointer" title="Kembali ke Portal SSO">
+            <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          </a>
+          
+          <div class="w-8 h-[1px] bg-slate-300/60"></div>
+          
+          <nav class="flex flex-col items-center gap-3 w-full">
+            <a href="/dashboard" class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-white/60 transition" title="Dashboard Utama">
+              <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            </a>
+            <a href="/krs" class="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#0055A5] text-white shadow-md shadow-[#0055A5]/30 ring-4 ring-[#0055A5]/20" title="Rencana Studi (KRS)">
+              <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+            </a>
+            <a href="/khs" class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-white/60 transition" title="Hasil Studi (KHS)">
+              <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+            </a>
+            <a href="/modul-sim" class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-white/60 transition" title="Keuangan & Tagihan UKT">
+              <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+            </a>
+            <a href="/portal" class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-white/60 transition" title="Kembali ke Portal Modul">
+              <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"></path></svg>
+            </a>
+          </nav>
+        </div>
+        <div id="userSidebarAvatarKrs" class="w-11 h-11 rounded-2xl bg-[#0055A5] text-white font-black text-xs flex items-center justify-center shadow-sm">MHS</div>
+      </div>
+    </aside>
+
+    <!-- Workspace Utama KRS -->
+    <main class="flex-1 flex flex-col gap-6 pb-12">
+      
+      <!-- Header Banner Mahasiswa & Status Rombel -->
+      <header class="glass-acrylic rounded-[28px] p-6 lg:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="flex items-center gap-4">
+          <div id="krsAvatar" class="w-16 h-16 rounded-2xl bg-[#0055A5] text-white flex items-center justify-center font-black text-2xl shadow-md shrink-0">
+            M
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h1 id="krsNamaMhs" class="text-2xl font-black text-slate-900 tracking-tight">Memuat Data Mahasiswa...</h1>
+              <span id="krsBadgeKelas" class="px-3 py-0.5 rounded-full text-xs font-black bg-indigo-100 text-indigo-800 border border-indigo-300">
+                Kelas A (Pagi)
+              </span>
+              <span id="krsBadgeUkt" class="px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                UKT Lunas
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 font-semibold mt-1 flex items-center gap-2 flex-wrap">
+              <span>NIM: <strong id="krsNimMhs" class="font-mono text-[#0055A5] font-bold">-</strong></span>
+              <span class="w-1 h-1 rounded-full bg-slate-400"></span>
+              <span id="krsProdiMhs">-</span>
+              <span class="w-1 h-1 rounded-full bg-slate-400"></span>
+              <span id="krsSemesterMhs">Semester 1</span>
+              <span class="w-1 h-1 rounded-full bg-slate-400"></span>
+              <span>Batas Kuota: <strong class="text-slate-900 font-bold">24 SKS</strong></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="bg-white/90 border border-slate-200 rounded-2xl px-5 py-2.5 text-right shadow-xs">
+            <span class="text-[10px] font-extrabold text-slate-500 uppercase block">Total SKS Diambil:</span>
+            <span id="krsTotalSksHeader" class="text-xl font-black text-[#0055A5]">0 / 24 SKS</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Peringatan Tagihan UKT Terkunci (Jika Belum Lunas) -->
+      <div id="alertUktTerkunci" class="hidden glass-acrylic rounded-[24px] p-6 border-l-8 border-rose-500 bg-rose-50/80 space-y-2">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">🔒</span>
+          <div>
+            <h3 class="text-sm font-black text-rose-900">Akses Pengambilan KRS Terkunci</h3>
+            <p class="text-xs text-rose-700 font-semibold">
+              Status keuangan semester ini terdeteksi <b>Belum Lunas</b>. Silakan selesaikan pembayaran tagihan UKT terlebih dahulu agar Anda dapat memilih mata kuliah.
+            </p>
+          </div>
+        </div>
+        <div class="pt-2">
+          <a href="/modul-sim" class="inline-flex items-center gap-2 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold transition shadow-xs">
+            💳 Buka SIM Keuangan &amp; Bayar VA
+          </a>
+        </div>
+      </div>
+
+      <!-- Filter Kelas & Pencarian Mata Kuliah -->
+      <section class="glass-acrylic rounded-[24px] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-wrap">
+          <label class="text-xs font-extrabold text-slate-600 uppercase tracking-wider">Tampilkan Penawaran:</label>
+          <div class="flex items-center gap-1.5 bg-white/90 p-1 rounded-xl border border-slate-300">
+            <button onclick="setFilterKelas('AUTO')" id="btnFilterAuto" class="px-3 py-1 rounded-lg text-xs font-bold transition bg-[#0055A5] text-white">
+              ⭐ Sesuai Kelas Saya (<span id="labelKelasSaya">Kelas A</span>)
+            </button>
+            <button onclick="setFilterKelas('ALL')" id="btnFilterAll" class="px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+              Semua Kelas
+            </button>
+            <button onclick="setFilterKelas('Kelas A')" id="btnFilterA" class="px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+              Kelas A
+            </button>
+            <button onclick="setFilterKelas('Kelas B')" id="btnFilterB" class="px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+              Kelas B
+            </button>
+            <button onclick="setFilterKelas('Kelas C')" id="btnFilterC" class="px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+              Kelas C
+            </button>
+          </div>
+        </div>
+
+        <div class="relative min-w-[240px]">
+          <input id="cariMatkulKrs" type="text" oninput="renderKatalogKrs()" placeholder="Cari Kode / Nama Mata Kuliah..." 
+                 class="w-full pl-8 pr-3 py-2 rounded-xl text-xs font-semibold bg-white/90 border border-slate-300 focus:ring-[#0055A5] focus:border-[#0055A5]">
+          <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke-width="2"></circle><path d="m21 21-4.3-4.3" stroke-width="2"></path></svg>
+        </div>
+      </section>
+
+      <!-- Layout Dua Kolom: Penawaran Matkul (Kiri) & Keranjang KRS Terpilih (Kanan) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- KOLOM KIRI (7 Col): Katalog Mata Kuliah Ditawarkan -->
+        <section class="lg:col-span-7 glass-acrylic rounded-[28px] p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-white/60 pb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 tracking-tight">Katalog Penawaran Mata Kuliah</h3>
+              <p class="text-xs text-slate-500 font-semibold mt-0.5">Pilih mata kuliah sesuai paket kurikulum semester Anda</p>
+            </div>
+            <span id="infoJumlahTawar" class="text-xs font-bold text-[#0055A5] bg-blue-50 px-3 py-1 rounded-xl border border-blue-200">
+              0 Matkul Ditawarkan
+            </span>
+          </div>
+
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-white/60 bg-white/50 text-slate-600 font-bold uppercase text-[11px]">
+                  <th class="py-3 px-3">Kode</th>
+                  <th class="py-3 px-4">Mata Kuliah</th>
+                  <th class="py-3 px-2 text-center">Kelas</th>
+                  <th class="py-3 px-2 text-center">SKS</th>
+                  <th class="py-3 px-3">Jadwal &amp; Dosen</th>
+                  <th class="py-3 px-3 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyKatalog" class="divide-y divide-white/50 font-medium text-slate-700">
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- KOLOM KANAN (5 Col): Keranjang Rencana Studi Mahasiswa -->
+        <section class="lg:col-span-5 glass-acrylic rounded-[28px] p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between border-b border-white/60 pb-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 tracking-tight">Rencana Studi Diambil</h3>
+                <p class="text-xs text-slate-500 font-semibold mt-0.5">Mata kuliah yang akan didaftarkan ke Dosen &amp; KHS</p>
+              </div>
+              <span id="badgeCountSelected" class="text-xs font-black text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-xl border border-emerald-200">
+                0 Mata Kuliah
+              </span>
+            </div>
+
+            <div class="overflow-x-auto custom-scrollbar mt-4 max-h-[480px]">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-white/60 bg-white/50 text-slate-600 font-bold uppercase text-[11px]">
+                    <th class="py-3 px-3">Kode</th>
+                    <th class="py-3 px-3">Mata Kuliah</th>
+                    <th class="py-3 px-2 text-center">Kelas</th>
+                    <th class="py-3 px-2 text-center">SKS</th>
+                    <th class="py-3 px-2 text-center">Batal</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodySelected" class="divide-y divide-white/50 font-medium text-slate-700">
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Footer Kartu: Ringkasan & Tombol Aksi -->
+          <div class="pt-4 border-t border-white/60 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+              <span>Total Beban Semester:</span>
+              <span id="krsTotalSksBottom" class="text-sm font-black text-[#0055A5]">0 SKS</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="simpanKrsFinal()" id="btnKunciKrs" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                <span>✓ Simpan &amp; Ajukan ke Dosen PA</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-2xl glass-acrylic border border-white shadow-2xl flex items-center gap-3 text-xs font-bold text-slate-900 animate-in slide-in-from-bottom-5">
+    <span id="toastIcon" class="text-emerald-600 text-sm">✓</span>
+    <span id="toastMsg">KRS Berhasil Diperbarui!</span>
+  </div>
+
+  <!-- SCRIPT ENGINE KRS INTERAKTIF -->
+  <script>
+    const STORAGE_ACTIVE_USER = 'siakad_active_user';
+    const STORAGE_MATKUL = 'siakad_master_matkul_db';
+    const STORAGE_ENROLLED = 'siakad_krs_enrolled_codes';
+
+    let activeUser = null;
+    let enrolledList = []; // Daftar kode matkul yang diambil mahasiswa ini
+    let filterKelasMode = 'AUTO'; // 'AUTO', 'ALL', 'Kelas A', 'Kelas B', 'Kelas C'
+    let isUktLunas = true;
+
+    function getActiveUser() {
+      try {
+        const raw = localStorage.getItem(STORAGE_ACTIVE_USER);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+
+      return {
+        role: 'mahasiswa',
+        nim: '220101001',
+        nama: 'Ahmad Fauzi',
+        prodi: 'Teknik Informatika (S1)',
+        prodiNama: 'Teknik Informatika',
+        kelas: 'Kelas A',
+        semester: 4,
+        ukt: 'Lunas'
+      };
+    }
+
+    function inisialisasiKrs() {
+      activeUser = getActiveUser();
+
+      // Cek status UKT spesifik NIM dari database
+      const uktStorage = localStorage.getItem(`siakad_status_ukt_${activeUser.nim}`);
+      if (uktStorage) {
+        isUktLunas = (uktStorage.toLowerCase() === 'lunas');
+      } else {
+        isUktLunas = (activeUser.ukt || '').toLowerCase() === 'lunas';
+      }
+
+      // Tampilkan Avatar & Info Mahasiswa
+      const inisial = (activeUser.nama || 'M').split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+      document.getElementById('krsAvatar').innerText = inisial;
+      const sidebarAvatar = document.getElementById('userSidebarAvatarKrs');
+      if (sidebarAvatar) sidebarAvatar.innerText = inisial;
+
+      document.getElementById('krsNamaMhs').innerText = activeUser.nama || 'Mahasiswa Terdaftar';
+      document.getElementById('krsNimMhs').innerText = activeUser.nim || '-';
+      document.getElementById('krsProdiMhs').innerText = activeUser.prodi || activeUser.prodiNama || 'Teknik Informatika (S1)';
+      document.getElementById('krsSemesterMhs').innerText = `Semester ${activeUser.semester || 1}`;
+
+      const userKelas = activeUser.kelas || 'Kelas A';
+      document.getElementById('krsBadgeKelas').innerText = userKelas;
+      document.getElementById('labelKelasSaya').innerText = userKelas;
+
+      // Status UKT & Banner Gembok
+      const badgeUkt = document.getElementById('krsBadgeUkt');
+      const alertUkt = document.getElementById('alertUktTerkunci');
+
+      if (isUktLunas) {
+        badgeUkt.className = 'px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
+        badgeUkt.innerText = '✓ UKT Lunas';
+        alertUkt.classList.add('hidden');
+      } else {
+        badgeUkt.className = 'px-3 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300';
+        badgeUkt.innerText = '⚠️ UKT Belum Lunas';
+        alertUkt.classList.remove('hidden');
+      }
+
+      // Muat Keranjang KRS Tersimpan
+      const savedEnrolled = localStorage.getItem(`${STORAGE_ENROLLED}_${activeUser.nim}`);
+      enrolledList = savedEnrolled ? JSON.parse(savedEnrolled) : [];
+
+      renderKatalogKrs();
+      renderSelectedKrs();
+    }
+
+    function setFilterKelas(mode) {
+      filterKelasMode = mode;
+
+      ['btnFilterAuto', 'btnFilterAll', 'btnFilterA', 'btnFilterB', 'btnFilterC'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-slate-100';
+      });
+
+      if (mode === 'AUTO') document.getElementById('btnFilterAuto').className = 'px-3 py-1 rounded-lg text-xs font-bold transition bg-[#0055A5] text-white';
+      if (mode === 'ALL') document.getElementById('btnFilterAll').className = 'px-3 py-1 rounded-lg text-xs font-bold transition bg-[#0055A5] text-white';
+      if (mode === 'Kelas A') document.getElementById('btnFilterA').className = 'px-3 py-1 rounded-lg text-xs font-bold transition bg-[#0055A5] text-white';
+      if (mode === 'Kelas B') document.getElementById('btnFilterB').className = 'px-3 py-1 rounded-lg text-xs font-bold transition bg-[#0055A5] text-white';
+      if (mode === 'Kelas C') document.getElementById('btnFilterC').className = 'px-3 py-1 rounded-lg text-xs font-bold transition bg-[#0055A5] text-white';
+
+      renderKatalogKrs();
+    }
+
+    function renderKatalogKrs() {
+      const allCourses = JSON.parse(localStorage.getItem(STORAGE_MATKUL) || '[]');
+      const userKelas = activeUser.kelas || 'Kelas A';
+      const searchKeyword = (document.getElementById('cariMatkulKrs').value || '').toLowerCase().trim();
+
+      // Filter berdasarkan Tab Kelas & Keyword
+      const filtered = allCourses.filter(m => {
+        const matkulKelas = m.kelas || 'Kelas A';
+        let matchKelas = true;
+
+        if (filterKelasMode === 'AUTO') {
+          matchKelas = (matkulKelas === userKelas);
+        } else if (filterKelasMode !== 'ALL') {
+          matchKelas = (matkulKelas === filterKelasMode);
+        }
+
+        const matchSearch = !searchKeyword || 
+                            m.kode.toLowerCase().includes(searchKeyword) || 
+                            m.nama.toLowerCase().includes(searchKeyword) || 
+                            (m.dosen || '').toLowerCase().includes(searchKeyword);
+
+        return matchKelas && matchSearch;
+      });
+
+      document.getElementById('infoJumlahTawar').innerText = `${filtered.length} Matkul Ditawarkan`;
+
+      const tbody = document.getElementById('tbodyKatalog');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-slate-400 font-semibold">
+              Tidak ada mata kuliah yang cocok dengan filter.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      filtered.forEach(m => {
+        const isEnrolled = enrolledList.includes(m.kode);
+        const kelasLabel = m.kelas || 'Kelas A';
+        const badgeColor = kelasLabel === 'Kelas A' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : (kelasLabel === 'Kelas B' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-purple-50 text-purple-700 border-purple-200');
+
+        let tombolAksi = '';
+        if (!isUktLunas) {
+          tombolAksi = `<button disabled class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-400 font-bold text-[11px] cursor-not-allowed">🔒 Terkunci</button>`;
+        } else if (isEnrolled) {
+          tombolAksi = `<span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-300 font-bold text-[11px]">✓ Terpilih</span>`;
+        } else {
+          tombolAksi = `
+            <button onclick="ambilMataKuliah('${m.kode}')" class="px-3 py-1.5 rounded-xl bg-[#0055A5] hover:bg-blue-800 text-white font-bold text-[11px] transition cursor-pointer shadow-xs">
+              + Ambil
+            </button>
+          `;
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-white/40 transition';
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-mono font-bold text-[#0055A5]">${m.kode}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${m.nama}</td>
+          <td class="py-3 px-2 text-center">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${badgeColor}">${kelasLabel}</span>
+          </td>
+          <td class="py-3 px-2 text-center font-bold text-slate-700">${m.sks} SKS</td>
+          <td class="py-3 px-3 text-slate-600">
+            <div class="font-semibold text-slate-800">${m.dosen}</div>
+            <div class="text-[10px] text-slate-500">${m.jadwal || '-'} • ${m.ruang || 'Lab'}</div>
+          </td>
+          <td class="py-3 px-3 text-center">${tombolAksi}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderSelectedKrs() {
+      const allCourses = JSON.parse(localStorage.getItem(STORAGE_MATKUL) || '[]');
+      const userKelas = activeUser.kelas || 'Kelas A';
+
+      // Ambil objek matkul yang dipilih (prioritaskan kelas user jika kode sama)
+      const selectedCourses = enrolledList.map(kode => {
+        return allCourses.find(m => m.kode === kode && (m.kelas === userKelas)) || 
+               allCourses.find(m => m.kode === kode);
+      }).filter(m => m !== undefined);
+
+      const tbody = document.getElementById('tbodySelected');
+      tbody.innerHTML = '';
+
+      let totalSks = 0;
+
+      if (selectedCourses.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-12 text-center text-slate-400">
+              <div class="text-3xl mb-1">📝</div>
+              <p class="font-bold text-slate-700">Rencana Studi Masih Kosong</p>
+              <p class="text-[11px] text-slate-500">Klik tombol <b>+ Ambil</b> pada katalog mata kuliah di sebelah kiri.</p>
+            </td>
+          </tr>
+        `;
+      } else {
+        selectedCourses.forEach(m => {
+          totalSks += Number(m.sks) || 3;
+          const kelasLabel = m.kelas || 'Kelas A';
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-white/40 transition';
+          tr.innerHTML = `
+            <td class="py-3 px-3 font-mono font-bold text-[#0055A5]">${m.kode}</td>
+            <td class="py-3 px-3 font-bold text-slate-900">${m.nama}</td>
+            <td class="py-3 px-2 text-center">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">${kelasLabel}</span>
+            </td>
+            <td class="py-3 px-2 text-center font-bold text-slate-700">${m.sks}</td>
+            <td class="py-3 px-2 text-center">
+              <button onclick="batalMataKuliah('${m.kode}')" class="p-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition cursor-pointer" title="Batalkan Matkul">
+                ✕
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('badgeCountSelected').innerText = `${selectedCourses.length} Mata Kuliah`;
+      document.getElementById('krsTotalSksHeader').innerText = `${totalSks} / 24 SKS`;
+      document.getElementById('krsTotalSksBottom').innerText = `${totalSks} SKS`;
+    }
+
+    function ambilMataKuliah(kode) {
+      if (!isUktLunas) {
+        alert('Pengambilan KRS terkunci. Harap selesaikan pembayaran UKT.');
+        return;
+      }
+
+      if (enrolledList.includes(kode)) return;
+
+      const allCourses = JSON.parse(localStorage.getItem(STORAGE_MATKUL) || '[]');
+      const course = allCourses.find(m => m.kode === kode);
+      const sksTambah = course ? (Number(course.sks) || 3) : 3;
+
+      // Hitung total SKS saat ini
+      let currentSks = enrolledList.reduce((acc, cKode) => {
+        const f = allCourses.find(m => m.kode === cKode);
+        return acc + (f ? Number(f.sks) : 3);
+      }, 0);
+
+      if (currentSks + sksTambah > 24) {
+        alert('Batas beban maksimal adalah 24 SKS per semester!');
+        return;
+      }
+
+      enrolledList.push(kode);
+      localStorage.setItem(`${STORAGE_ENROLLED}_${activeUser.nim}`, JSON.stringify(enrolledList));
+      tampilkanToast(`Mata kuliah ${course ? course.nama : kode} ditambahkan ke KRS!`);
+
+      renderKatalogKrs();
+      renderSelectedKrs();
+    }
+
+    function batalMataKuliah(kode) {
+      enrolledList = enrolledList.filter(c => c !== kode);
+      localStorage.setItem(`${STORAGE_ENROLLED}_${activeUser.nim}`, JSON.stringify(enrolledList));
+      tampilkanToast('Mata kuliah dibatalkan dari keranjang.');
+
+      renderKatalogKrs();
+      renderSelectedKrs();
+    }
+
+    function simpanKrsFinal() {
+      if (enrolledList.length === 0) {
+        alert('Pilih minimal 1 mata kuliah sebelum menyimpan KRS.');
+        return;
+      }
+
+      localStorage.setItem(`${STORAGE_ENROLLED}_${activeUser.nim}`, JSON.stringify(enrolledList));
+      localStorage.setItem(`siakad_status_krs_${activeUser.nim}`, 'TERVALIDASI');
+      tampilkanToast('✓ Rencana Studi berhasil diajukan dan terhubung ke Lembar Nilai Dosen!');
+    }
+
+    function tampilkanToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMsg').innerText = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    document.addEventListener('DOMContentLoaded', inisialisasiKrs);
+  </script>
+  <script src="/js/siakad-sync.js"></script>
+</body>
+</html>

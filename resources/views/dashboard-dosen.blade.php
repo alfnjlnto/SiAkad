@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Dashboard Dosen & Portofolio Pengajaran - SIAKAD Enterprise</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass-acrylic {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.12);
+    }
+    .glass-sidebar {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.12);
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(0, 85, 165, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-800 relative min-h-screen overflow-x-hidden select-none bg-slate-900">
+
+  <!-- Background Wallpaper Kaca Perpustakaan (Dengan Overlay Mewah Sesuai Portal) -->
+  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+    <img alt="Perpustakaan Universitas Modern" class="w-full h-full object-cover scale-105 filter blur-[2px] brightness-[0.92] contrast-[1.05]" 
+         src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1920&auto=format&fit=crop">
+    <div class="absolute inset-0 bg-gradient-to-tr from-slate-900/60 via-sky-950/40 to-slate-800/50"></div>
+  </div>
+
+  <div class="relative z-10 flex min-h-screen p-4 lg:p-6 gap-6 max-w-[1720px] mx-auto">
+    
+    <!-- Dock Navigasi Kiri Dosen -->
+    <aside class="w-[74px] shrink-0 sticky top-6 z-30">
+      <div class="glass-sidebar rounded-[32px] py-6 px-3 flex flex-col items-center justify-between min-h-[calc(100vh-3rem)]">
+        <div class="flex flex-col items-center gap-6 w-full">
+          <!-- Tombol Home / Portal SSO -->
+          <a href="/portal" class="w-11 h-11 rounded-2xl flex items-center justify-center text-slate-600 hover:text-[#0055A5] hover:bg-white/60 transition cursor-pointer" title="Kembali ke Portal SSO">
+            <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          </a>
+          
+          <div class="w-8 h-[1px] bg-slate-300/60"></div>
+          
+          <nav class="flex flex-col items-center gap-3 w-full">
+            <a href="/dashboard-dosen" class="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#0055A5] text-white shadow-md shadow-[#0055A5]/30 ring-4 ring-[#0055A5]/20" title="Dashboard Utama Dosen">
+              <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            </a>
+            <a href="/nilai-dosen" class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-white/60 transition" title="Lembar Input Nilai (DPNA)">
+              <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+            </a>
+            <a href="/portal" class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-white/60 transition" title="Menu Modul">
+              <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"></path></svg>
+            </a>
+          </nav>
+        </div>
+        <div class="w-11 h-11 rounded-2xl bg-indigo-700 text-white font-black text-xs flex items-center justify-center shadow-sm tracking-wider">DSN</div>
+      </div>
+    </aside>
+
+    <!-- Workspace Utama Dashboard Dosen -->
+    <main class="flex-1 flex flex-col gap-6 pb-12">
+      
+      <!-- Header Banner Profil Dosen -->
+      <header class="glass-acrylic rounded-[28px] p-6 lg:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="flex items-center gap-4">
+          <div id="dosenAvatar" class="w-16 h-16 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-black text-2xl shadow-md shrink-0">
+            👨‍🏫
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h1 id="dosenNamaHeader" class="text-2xl font-black text-slate-900 tracking-tight">Memuat Data Dosen...</h1>
+              <span id="dosenJabatanBadge" class="px-3 py-0.5 rounded-full text-xs font-black bg-indigo-100 text-indigo-800 border border-indigo-300">
+                Lektor Kepala
+              </span>
+              <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                Aktif Mengajar
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 font-semibold mt-1 flex items-center gap-2 flex-wrap">
+              <span>NIDN: <strong id="dosenNidnHeader" class="font-mono text-[#0055A5] font-bold">-</strong></span>
+              <span class="w-1 h-1 rounded-full bg-slate-400"></span>
+              <span id="dosenHomebaseHeader">Teknik Informatika</span>
+              <span class="w-1 h-1 rounded-full bg-slate-400"></span>
+              <span>Semester Genap 2026/2027</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Pemilih Dosen Switcher -->
+        <div class="flex items-center gap-2 bg-white/90 border border-slate-200 rounded-2xl p-2.5 shadow-xs">
+          <span class="text-[11px] font-extrabold text-slate-500 uppercase ml-2">Profil Dosen:</span>
+          <select id="selectDosenSwitcher" onchange="gantiDosenAktif(this.value)" class="text-xs font-bold text-[#0055A5] bg-transparent border-none focus:ring-0 cursor-pointer">
+          </select>
+        </div>
+      </header>
+
+      <!-- KPI Summary Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-acrylic rounded-[24px] p-6 flex flex-col justify-between">
+          <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Kelas Paralel Diampu</span>
+          <div id="kpiTotalKelas" class="text-4xl font-black text-slate-900 my-2">0</div>
+          <div id="kpiTotalSks" class="text-[11px] text-[#0055A5] font-bold">0 Total SKS Beban Ajar</div>
+        </div>
+        <div class="glass-acrylic rounded-[24px] p-6 flex flex-col justify-between">
+          <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Total Mahasiswa Aktif</span>
+          <div id="kpiTotalMahasiswa" class="text-4xl font-black text-indigo-700 my-2">0</div>
+          <p class="text-[11px] text-slate-500 font-medium">Terdaftar di rombel kelas Anda</p>
+        </div>
+        <div class="glass-acrylic rounded-[24px] p-6 flex flex-col justify-between">
+          <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Progres Input Nilai</span>
+          <div id="kpiProgressNilai" class="text-4xl font-black text-emerald-600 my-2">0%</div>
+          <p id="kpiDetailNilai" class="text-[11px] text-slate-500 font-medium">0 dari 0 kelas telah diterbitkan</p>
+        </div>
+        <div class="glass-acrylic rounded-[24px] p-6 flex flex-col justify-between">
+          <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Bimbingan Akademik (PA)</span>
+          <div id="kpiKuotaPa" class="text-4xl font-black text-[#0055A5] my-2">0</div>
+          <p class="text-[11px] text-emerald-700 font-bold">✓ Kuota Mahasiswa Bimbingan</p>
+        </div>
+      </section>
+
+      <!-- Tab Navigasi Aktivitas Dosen -->
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <button onclick="pindahTabDosen('mengajar')" id="tabBtn-mengajar" class="px-5 py-2.5 rounded-2xl font-bold text-xs transition cursor-pointer bg-[#0055A5] text-white shadow-sm">
+          🏫 Jadwal Mengajar &amp; Portofolio Kelas
+        </button>
+        <button onclick="pindahTabDosen('bimbingan')" id="tabBtn-bimbingan" class="px-5 py-2.5 rounded-2xl font-bold text-xs transition cursor-pointer bg-white/70 text-slate-700 hover:bg-white flex items-center gap-2">
+          <span>📝 Persetujuan KRS Mahasiswa PA</span>
+          <span id="badgePendingKrs" class="px-2 py-0.5 rounded-full text-[10px] bg-rose-500 text-white font-extrabold hidden">0</span>
+        </button>
+      </div>
+
+      <!-- ================= TAB 1: JADWAL & PORTOFOLIO KELAS ================= -->
+      <div id="tabContent-mengajar" class="space-y-6">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Kolom Kiri: Jadwal Mengajar -->
+          <div class="lg:col-span-7 glass-acrylic rounded-[28px] p-6 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between border-b border-white/60 pb-3">
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-900 tracking-tight">Jadwal &amp; Rombel Kelas Diampu</h3>
+                  <p class="text-xs text-slate-500 font-semibold mt-0.5">Daftar kelas perkuliahan aktif semester ini</p>
+                </div>
+                <a href="/nilai-dosen" class="px-3.5 py-1.5 rounded-xl bg-[#0055A5] hover:bg-blue-800 text-white font-bold text-xs transition shadow-xs">
+                  📝 Buka Lembar Nilai
+                </a>
+              </div>
+
+              <div class="overflow-x-auto custom-scrollbar mt-4">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-white/60 bg-white/50 text-slate-600 font-bold uppercase text-[11px]">
+                      <th class="py-3 px-3">Kode</th>
+                      <th class="py-3 px-4">Mata Kuliah</th>
+                      <th class="py-3 px-2 text-center">Kelas</th>
+                      <th class="py-3 px-2 text-center">Peserta</th>
+                      <th class="py-3 px-3">Jadwal &amp; Ruang</th>
+                      <th class="py-3 px-2 text-center">Status DPNA</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbodyKelasDosen" class="divide-y divide-white/50 font-medium text-slate-700">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Distribusi Nilai Mahasiswa -->
+          <div class="lg:col-span-5 glass-acrylic rounded-[28px] p-6 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between border-b border-white/60 pb-3">
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-900 tracking-tight">Distribusi Prestasi Nilai</h3>
+                  <p class="text-xs text-slate-500 font-semibold mt-0.5">Sebaran mutu mahasiswa (Grade A - E)</p>
+                </div>
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-xl border border-emerald-200">
+                  Real-Time
+                </span>
+              </div>
+
+              <div class="h-64 w-full flex items-center justify-center relative mt-4">
+                <canvas id="chartDistribusiNilai"></canvas>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/60 grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="bg-white/60 rounded-xl p-2">
+                <span class="text-[10px] text-slate-500 font-bold block">Tingkat Lulus</span>
+                <span id="statRateLulus" class="text-sm font-black text-emerald-600">0%</span>
+              </div>
+              <div class="bg-white/60 rounded-xl p-2">
+                <span class="text-[10px] text-slate-500 font-bold block">Rata-rata Nilai</span>
+                <span id="statRataNilai" class="text-sm font-black text-[#0055A5]">0.0</span>
+              </div>
+              <div class="bg-white/60 rounded-xl p-2">
+                <span class="text-[10px] text-slate-500 font-bold block">Tidak Lulus</span>
+                <span id="statTidakLulus" class="text-sm font-black text-rose-600">0 Mhs</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= TAB 2: PERSETUJUAN KRS MAHASISWA BIMBINGAN PA ================= -->
+      <div id="tabContent-bimbingan" class="hidden space-y-6">
+        <section class="glass-acrylic rounded-[28px] p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/60 pb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 tracking-tight">Verifikasi &amp; Persetujuan Rencana Studi (KRS)</h3>
+              <p class="text-xs text-slate-500 font-semibold mt-0.5">
+                Setujui rencana studi mahasiswa bimbingan Anda agar nilai sah diterbitkan ke KHS resmi.
+              </p>
+            </div>
+            <button onclick="setujuiSemuaKrs()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center gap-2 shadow-xs cursor-pointer self-start sm:self-auto">
+              <span>✓ Setujui Semua Pengajuan</span>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-white/60 bg-white/50 text-slate-600 font-bold uppercase text-[11px]">
+                  <th class="py-3 px-3">NIM</th>
+                  <th class="py-3 px-4">Nama Mahasiswa</th>
+                  <th class="py-3 px-2 text-center">Kelas</th>
+                  <th class="py-3 px-2 text-center">Smtr</th>
+                  <th class="py-3 px-3">Mata Kuliah Diajukan</th>
+                  <th class="py-3 px-2 text-center">Beban SKS</th>
+                  <th class="py-3 px-3 text-center">Status Pengajuan</th>
+                  <th class="py-3 px-3 text-center">Aksi Dosen PA</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyBimbinganPa" class="divide-y divide-white/50 font-medium text-slate-700">
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-2xl glass-acrylic border border-white shadow-2xl flex items-center gap-3 text-xs font-bold text-slate-900 animate-in slide-in-from-bottom-5">
+    <span class="text-emerald-600 text-sm font-bold">✓</span>
+    <span id="toastMsg">KRS Berhasil Disetujui!</span>
+  </div>
+
+  <!-- JAVASCRIPT ENGINE DASHBOARD DOSEN & PERSETUJUAN KRS -->
+  <script>
+    const STORAGE_DOSEN = 'siakad_master_dosen_db';
+    const STORAGE_MATKUL = 'siakad_master_matkul_db';
+    const STORAGE_MHS = 'siakad_master_mahasiswa_db';
+    const STORAGE_DB_NILAI = 'siakad_db_nilai';
+    const STORAGE_ENROLLED = 'siakad_krs_enrolled_codes';
+
+    let listDosen = [];
+    let listMatkul = [];
+    let listMhs = [];
+    let dbNilai = [];
+    let currentDosen = null;
+    let chartNilaiInstance = null;
+
+    function initDashboardDosen() {
+      listDosen = JSON.parse(localStorage.getItem(STORAGE_DOSEN) || '[]');
+      listMatkul = JSON.parse(localStorage.getItem(STORAGE_MATKUL) || '[]');
+      listMhs = JSON.parse(localStorage.getItem(STORAGE_MHS) || '[]');
+      dbNilai = JSON.parse(localStorage.getItem(STORAGE_DB_NILAI) || '[]');
+
+      if (listDosen.length === 0) {
+        listDosen = [
+          { nidn: '0412087501', nama: 'Dr. Ir. Hendra Wijaya, M.T.', homebase: 'Teknik Informatika', jabatan: 'Lektor Kepala', status: 'Aktif Mengajar', kuotaPa: '8 Mahasiswa' },
+          { nidn: '0420048102', nama: 'Dr. Aris Subagyo, M.T.', homebase: 'Teknik Informatika', jabatan: 'Lektor', status: 'Aktif Mengajar', kuotaPa: '6 Mahasiswa' },
+          { nidn: '0403116801', nama: 'Prof. Dr. Ir. Hendra Kusuma', homebase: 'Teknik Informatika', jabatan: 'Guru Besar', status: 'Aktif Mengajar', kuotaPa: '10 Mahasiswa' },
+          { nidn: '0418058603', nama: 'Ferry Sandi, S.T., M.Sc.', homebase: 'Teknik Informatika', jabatan: 'Asisten Ahli', status: 'Aktif Mengajar', kuotaPa: '5 Mahasiswa' }
+        ];
+      }
+
+      const select = document.getElementById('selectDosenSwitcher');
+      select.innerHTML = '';
+      listDosen.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d.nidn;
+        opt.innerText = `${d.nama} (${d.homebase})`;
+        select.appendChild(opt);
+      });
+
+      currentDosen = listDosen[0];
+      muatDataDosen();
+    }
+
+    function pindahTabDosen(namaTab) {
+      document.getElementById('tabContent-mengajar').classList.toggle('hidden', namaTab !== 'mengajar');
+      document.getElementById('tabContent-bimbingan').classList.toggle('hidden', namaTab !== 'bimbingan');
+
+      const btnMengajar = document.getElementById('tabBtn-mengajar');
+      const btnBimbingan = document.getElementById('tabBtn-bimbingan');
+
+      if (namaTab === 'mengajar') {
+        btnMengajar.className = 'px-5 py-2.5 rounded-2xl font-bold text-xs transition cursor-pointer bg-[#0055A5] text-white shadow-sm';
+        btnBimbingan.className = 'px-5 py-2.5 rounded-2xl font-bold text-xs transition cursor-pointer bg-white/70 text-slate-700 hover:bg-white flex items-center gap-2';
+      } else {
+        btnMengajar.className = 'px-5 py-2.5 rounded-2xl font-bold text-xs transition cursor-pointer bg-white/70 text-slate-700 hover:bg-white';
+        btnBimbingan.className = 'px-5 py-2.5 rounded-2xl font-bold text-xs transition cursor-pointer bg-[#0055A5] text-white shadow-sm flex items-center gap-2';
+        muatTabelBimbinganPa();
+      }
+    }
+
+    function gantiDosenAktif(nidn) {
+      currentDosen = listDosen.find(d => d.nidn === nidn) || listDosen[0];
+      muatDataDosen();
+    }
+
+    function muatDataDosen() {
+      if (!currentDosen) return;
+
+      document.getElementById('dosenNamaHeader').innerText = currentDosen.nama;
+      document.getElementById('dosenNidnHeader').innerText = currentDosen.nidn;
+      document.getElementById('dosenHomebaseHeader').innerText = currentDosen.homebase;
+      document.getElementById('dosenJabatanBadge').innerText = currentDosen.jabatan || 'Lektor';
+      document.getElementById('kpiKuotaPa').innerText = currentDosen.kuotaPa || '8';
+
+      const matkulDiampu = listMatkul.filter(m => m.dosen === currentDosen.nama);
+
+      let totalSks = 0;
+      let totalMhsDiampu = 0;
+      let kelasSudahDinilai = 0;
+
+      const tbody = document.getElementById('tbodyKelasDosen');
+      tbody.innerHTML = '';
+
+      if (matkulDiampu.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 font-semibold">Belum ada mata kuliah yang diampu semester ini.</td></tr>`;
+      } else {
+        matkulDiampu.forEach(m => {
+          totalSks += Number(m.sks) || 3;
+          const kelasLabel = m.kelas || 'Kelas A';
+
+          const peserta = listMhs.filter(mhs => {
+            const enrolled = JSON.parse(localStorage.getItem(`${STORAGE_ENROLLED}_${mhs.nim}`) || '[]');
+            return enrolled.includes(m.kode) && (mhs.kelas || 'Kelas A') === kelasLabel;
+          });
+
+          totalMhsDiampu += peserta.length;
+
+          const nilaiAda = dbNilai.some(n => n.kode === m.kode && (n.kelas || 'Kelas A') === kelasLabel && n.terbit);
+          if (nilaiAda) kelasSudahDinilai++;
+
+          const badgeStatus = nilaiAda
+            ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">✓ Terbit</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">⏳ Draft</span>';
+
+          const badgeKelasColor = kelasLabel === 'Kelas A' 
+            ? 'bg-indigo-50 text-indigo-700 border-indigo-200' 
+            : (kelasLabel === 'Kelas B' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-purple-50 text-purple-700 border-purple-200');
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-white/40 transition';
+          tr.innerHTML = `
+            <td class="py-3 px-3 font-mono font-bold text-[#0055A5]">${m.kode}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${m.nama}</td>
+            <td class="py-3 px-2 text-center">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeKelasColor}">${kelasLabel}</span>
+            </td>
+            <td class="py-3 px-2 text-center font-bold text-slate-700">${peserta.length} Mhs</td>
+            <td class="py-3 px-3 text-slate-600">
+              <div class="font-semibold text-slate-800">${m.jadwal || '-'}</div>
+              <span class="text-[10px] text-slate-400 font-bold">${m.ruang || 'Lab'}</span>
+            </td>
+            <td class="py-3 px-2 text-center">${badgeStatus}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('kpiTotalKelas').innerText = matkulDiampu.length;
+      document.getElementById('kpiTotalSks').innerText = `${totalSks} Total SKS Beban Ajar`;
+      document.getElementById('kpiTotalMahasiswa').innerText = totalMhsDiampu;
+
+      const progress = matkulDiampu.length > 0 ? Math.round((kelasSudahDinilai / matkulDiampu.length) * 100) : 0;
+      document.getElementById('kpiProgressNilai').innerText = `${progress}%`;
+      document.getElementById('kpiDetailNilai').innerText = `${kelasSudahDinilai} dari ${matkulDiampu.length} kelas telah diterbitkan`;
+
+      renderChartNilaiDosen(matkulDiampu);
+      muatTabelBimbinganPa();
+    }
+
+    // ================= LOGIKA PERSETUJUAN KRS MAHASISWA PA =================
+    function muatTabelBimbinganPa() {
+      const tbody = document.getElementById('tbodyBimbinganPa');
+      tbody.innerHTML = '';
+
+      let countPending = 0;
+
+      listMhs.forEach(mhs => {
+        const enrolled = JSON.parse(localStorage.getItem(`${STORAGE_ENROLLED}_${mhs.nim}`) || '[]');
+        const statusKrs = localStorage.getItem(`siakad_status_krs_${mhs.nim}`) || (enrolled.length > 0 ? 'MENUNGGU_PERSETUJUAN' : 'BELUM_KRS');
+
+        if (statusKrs === 'MENUNGGU_PERSETUJUAN') countPending++;
+
+        // Hitung total SKS yang diajukan mahasiswa ini
+        let totalSks = 0;
+        let daftarNamaMatkul = [];
+        enrolled.forEach(cKode => {
+          const mk = listMatkul.find(m => m.kode === cKode);
+          if (mk) {
+            totalSks += Number(mk.sks) || 3;
+            daftarNamaMatkul.push(mk.nama);
+          }
+        });
+
+        let badgeStatus = '';
+        let tombolAksi = '';
+
+        if (statusKrs === 'DISETUJUI') {
+          badgeStatus = '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">✓ Disetujui Dosen PA</span>';
+          tombolAksi = `<button onclick="batalkanKrs('${mhs.nim}', '${mhs.nama}')" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition cursor-pointer">Batalkan</button>`;
+        } else if (statusKrs === 'MENUNGGU_PERSETUJUAN') {
+          badgeStatus = '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 border border-amber-300 animate-pulse">⏳ Menunggu Persetujuan</span>';
+          tombolAksi = `<button onclick="setujuiKrsMahasiswa('${mhs.nim}', '${mhs.nama}')" class="px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition shadow-xs cursor-pointer">✓ Setujui KRS</button>`;
+        } else {
+          badgeStatus = '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">Belum Mengisi KRS</span>';
+          tombolAksi = `<span class="text-slate-400 text-[11px] italic">Tidak Ada Aksi</span>`;
+        }
+
+        const ringkasanMatkul = daftarNamaMatkul.length > 0 
+          ? daftarNamaMatkul.slice(0, 2).join(', ') + (daftarNamaMatkul.length > 2 ? ` (+${daftarNamaMatkul.length - 2} matkul)` : '')
+          : '<span class="text-slate-400 italic">Belum memilih mata kuliah</span>';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-white/40 transition';
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-mono font-bold text-[#0055A5]">${mhs.nim}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${mhs.nama}</td>
+          <td class="py-3 px-2 text-center">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">${mhs.kelas || 'Kelas A'}</span>
+          </td>
+          <td class="py-3 px-2 text-center font-bold text-slate-700">${mhs.semester}</td>
+          <td class="py-3 px-3 text-slate-700 text-xs">${ringkasanMatkul}</td>
+          <td class="py-3 px-2 text-center font-black text-[#0055A5]">${totalSks} SKS</td>
+          <td class="py-3 px-3 text-center">${badgeStatus}</td>
+          <td class="py-3 px-3 text-center">${tombolAksi}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const badgePending = document.getElementById('badgePendingKrs');
+      if (countPending > 0) {
+        badgePending.innerText = countPending;
+        badgePending.classList.remove('hidden');
+      } else {
+        badgePending.classList.add('hidden');
+      }
+    }
+
+    function setujuiKrsMahasiswa(nim, nama) {
+      localStorage.setItem(`siakad_status_krs_${nim}`, 'DISETUJUI');
+      tampilkanToast(`✓ Rencana Studi ${nama} (${nim}) resmi disetujui Dosen PA!`);
+      muatTabelBimbinganPa();
+    }
+
+    function batalkanKrs(nim, nama) {
+      localStorage.setItem(`siakad_status_krs_${nim}`, 'MENUNGGU_PERSETUJUAN');
+      tampilkanToast(`Persetujuan KRS ${nama} dibatalkan kembali ke status verifikasi.`);
+      muatTabelBimbinganPa();
+    }
+
+    function setujuiSemuaKrs() {
+      listMhs.forEach(mhs => {
+        const enrolled = JSON.parse(localStorage.getItem(`${STORAGE_ENROLLED}_${mhs.nim}`) || '[]');
+        if (enrolled.length > 0) {
+          localStorage.setItem(`siakad_status_krs_${mhs.nim}`, 'DISETUJUI');
+        }
+      });
+      tampilkanToast('✓ Seluruh pengajuan rencana studi mahasiswa bimbingan telah disetujui!');
+      muatTabelBimbinganPa();
+    }
+
+    function renderChartNilaiDosen(matkulDiampu) {
+      const kodeList = matkulDiampu.map(m => m.kode);
+      const nilaiTerkait = dbNilai.filter(n => kodeList.includes(n.kode));
+
+      let gradeCounts = { 'A': 0, 'B+': 0, 'B': 0, 'C+': 0, 'C': 0, 'D': 0, 'E': 0 };
+      let totalSkor = 0;
+      let lulusCount = 0;
+
+      nilaiTerkait.forEach(n => {
+        if (gradeCounts[n.grade] !== undefined) gradeCounts[n.grade]++;
+        totalSkor += (n.nilaiAkhir || 0);
+        if (n.status === 'LULUS') lulusCount++;
+      });
+
+      const totalDinilai = nilaiTerkait.length;
+      const rateLulus = totalDinilai > 0 ? Math.round((lulusCount / totalDinilai) * 100) : 0;
+      const rataRata = totalDinilai > 0 ? (totalSkor / totalDinilai).toFixed(1) : '0.0';
+      const tidakLulus = totalDinilai - lulusCount;
+
+      document.getElementById('statRateLulus').innerText = `${rateLulus}%`;
+      document.getElementById('statRataNilai').innerText = rataRata;
+      document.getElementById('statTidakLulus').innerText = `${tidakLulus} Mhs`;
+
+      const ctx = document.getElementById('chartDistribusiNilai');
+      if (!ctx) return;
+
+      if (chartNilaiInstance) chartNilaiInstance.destroy();
+
+      const dataValues = totalDinilai > 0 
+        ? Object.values(gradeCounts) 
+        : [5, 4, 3, 2, 1, 0, 0];
+
+      chartNilaiInstance = new Chart(ctx.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Grade A', 'Grade B+', 'Grade B', 'Grade C+', 'Grade C', 'Grade D', 'Grade E'],
+          datasets: [{
+            data: dataValues,
+            backgroundColor: [
+              '#10B981', '#059669', '#3B82F6', '#60A5FA', '#F59E0B', '#F97316', '#EF4444'
+            ],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: { font: { family: 'Plus Jakarta Sans', weight: 'bold', size: 10 }, boxWidth: 12 }
+            }
+          }
+        }
+      });
+    }
+
+    function tampilkanToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMsg').innerText = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    document.addEventListener('DOMContentLoaded', initDashboardDosen);
+  </script>
+  <script src="/js/siakad-sync.js"></script>
+</body>
+</html>

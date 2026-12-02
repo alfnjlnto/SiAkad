@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Daftar Peserta & Nilai Akhir (DPNA) - SIAKAD Enterprise</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass-acrylic {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.08);
+    }
+    .glass-sidebar {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.08);
+    }
+    .glass-input {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      transition: all 0.2s ease;
+    }
+    .glass-input:focus {
+      background: #ffffff;
+      border-color: #0055A5;
+      box-shadow: 0 0 0 3px rgba(0, 85, 165, 0.15);
+      outline: none;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(0, 85, 165, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-800 relative min-h-screen overflow-x-hidden select-none bg-slate-100">
+
+  <!-- Wallpaper Latar Kaca Perpustakaan -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+    <img alt="Perpustakaan Universitas Modern" class="w-full h-full object-cover filter blur-[6px] scale-105 brightness-[1.02]" 
+         src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1920&auto=format&fit=crop">
+    <div class="absolute inset-0 bg-white/20 backdrop-brightness-105"></div>
+  </div>
+
+  <div class="relative z-10 flex min-h-screen p-4 lg:p-6 gap-6 max-w-[1720px] mx-auto">
+    
+    <!-- Dock Navigasi Kiri Dosen -->
+    <aside class="w-[74px] shrink-0 sticky top-6 z-30">
+      <div class="glass-sidebar rounded-[32px] py-6 px-3 flex flex-col items-center justify-between min-h-[calc(100vh-3rem)]">
+        <div class="flex flex-col items-center gap-6 w-full">
+          <!-- Tombol Home / Portal SSO -->
+          <a href="/portal" class="w-11 h-11 rounded-2xl flex items-center justify-center text-slate-600 hover:text-[#0055A5] hover:bg-white/60 transition cursor-pointer" title="Kembali ke Portal SSO">
+            <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          </a>
+          
+          <div class="w-8 h-[1px] bg-slate-300/60"></div>
+          
+          <nav class="flex flex-col items-center gap-3 w-full">
+            <a href="/dashboard-dosen" class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-white/60 transition" title="Dashboard Dosen">
+              <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            </a>
+            <a href="/nilai-dosen" class="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#0055A5] text-white shadow-md shadow-[#0055A5]/30 ring-4 ring-[#0055A5]/20" title="Input Nilai Perkuliahan">
+              <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+            </a>
+            <a href="/portal" class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-white/60 transition" title="Portal SSO">
+              <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"></path></svg>
+            </a>
+          </nav>
+        </div>
+        <div class="w-11 h-11 rounded-2xl bg-indigo-700 text-white font-black text-xs flex items-center justify-center shadow-sm tracking-wider">DSN</div>
+      </div>
+    </aside>
+
+    <!-- Workspace Lembar Nilai -->
+    <main class="flex-1 flex flex-col gap-6 pb-12">
+      
+      <!-- Header Banner Penilaian -->
+      <header class="glass-acrylic rounded-[28px] p-6 lg:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-black text-2xl shadow-md shrink-0">
+            👨‍🏫
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h1 class="text-2xl font-black text-slate-900 tracking-tight">Lembar Penilaian Semester (DPNA)</h1>
+              <span class="px-3 py-0.5 rounded-full text-xs font-black bg-indigo-100 text-indigo-800 border border-indigo-300">
+                Mode Dosen Pengampu
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 font-semibold mt-1">
+              Input nilai absensi, tugas, UTS, dan UAS. Nilai yang dikunci langsung terbit di KHS mahasiswa.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="simpanDanKunciSemuaNilai()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition flex items-center gap-2 shadow-sm cursor-pointer">
+            <span>🔒 Kunci &amp; Terbitkan Nilai ke KHS</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Panel Filter: Pilih Dosen & Mata Kuliah Per Kelas -->
+      <section class="glass-acrylic rounded-[24px] p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-5">
+          <label class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Dosen Pengampu Aktif:</label>
+          <select id="selectDosenAktif" onchange="muatDaftarMatkulDosen()" class="w-full rounded-xl border-slate-300 text-xs font-bold text-slate-800 focus:ring-[#0055A5] bg-white/90">
+          </select>
+        </div>
+
+        <div class="md:col-span-7">
+          <label class="block text-[11px] font-extrabold text-slate-500 uppercase mb-1">Mata Kuliah &amp; Rombel Kelas:</label>
+          <select id="selectMatkulKelas" onchange="muatPesertaKelas()" class="w-full rounded-xl border-slate-300 text-xs font-black text-[#0055A5] focus:ring-[#0055A5] bg-white/90">
+          </select>
+        </div>
+      </section>
+
+      <!-- Ringkasan Info Kelas Terpilih -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-acrylic rounded-[20px] p-4 flex flex-col justify-between">
+          <span class="text-[10px] font-extrabold text-slate-500 uppercase">Jadwal &amp; Ruangan</span>
+          <div id="infoMatkulJadwal" class="text-sm font-bold text-slate-900 mt-1">-</div>
+        </div>
+        <div class="glass-acrylic rounded-[20px] p-4 flex flex-col justify-between">
+          <span class="text-[10px] font-extrabold text-slate-500 uppercase">Bobot SKS &amp; Sifat</span>
+          <div id="infoMatkulSks" class="text-sm font-bold text-[#0055A5] mt-1">-</div>
+        </div>
+        <div class="glass-acrylic rounded-[20px] p-4 flex flex-col justify-between">
+          <span class="text-[10px] font-extrabold text-slate-500 uppercase">Total Peserta Terdaftar</span>
+          <div id="infoTotalPeserta" class="text-sm font-black text-indigo-700 mt-1">0 Mahasiswa</div>
+        </div>
+        <div class="glass-acrylic rounded-[20px] p-4 flex flex-col justify-between">
+          <span class="text-[10px] font-extrabold text-slate-500 uppercase">Standar Kelulusan</span>
+          <div class="text-xs font-bold text-emerald-700 mt-1">≥ 55 (Grade C) • LULUS</div>
+        </div>
+      </section>
+
+      <!-- Tabel Input Nilai Peserta Kuliah -->
+      <section class="glass-acrylic rounded-[28px] p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-white/60 pb-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 tracking-tight">Daftar Mahasiswa &amp; Lembar Penilaian</h3>
+            <p class="text-xs text-slate-500 font-semibold mt-0.5">Komposisi: Absensi (10%), Tugas (20%), UTS (35%), UAS (35%)</p>
+          </div>
+          <span id="badgeStatusTerbit" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-xl border border-slate-200">
+            Draft Penilaian
+          </span>
+        </div>
+
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-white/60 bg-white/50 text-slate-600 font-bold uppercase text-[11px]">
+                <th class="py-3 px-3">NIM</th>
+                <th class="py-3 px-4">Nama Mahasiswa</th>
+                <th class="py-3 px-2 text-center">Kelas</th>
+                <th class="py-3 px-2 text-center w-20">Absen (10%)</th>
+                <th class="py-3 px-2 text-center w-20">Tugas (20%)</th>
+                <th class="py-3 px-2 text-center w-20">UTS (35%)</th>
+                <th class="py-3 px-2 text-center w-20">UAS (35%)</th>
+                <th class="py-3 px-2 text-center">Nilai Akhir</th>
+                <th class="py-3 px-2 text-center">Grade</th>
+                <th class="py-3 px-3 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPesertaNilai" class="divide-y divide-white/50 font-medium text-slate-700">
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-2xl glass-acrylic border border-white shadow-2xl flex items-center gap-3 text-xs font-bold text-slate-900 animate-in slide-in-from-bottom-5">
+    <span class="text-emerald-600 text-sm">✓</span>
+    <span id="toastMsg">Nilai berhasil disimpan!</span>
+  </div>
+
+  <!-- JAVASCRIPT ENGINE DPNA DOSEN -->
+  <script>
+    const STORAGE_DOSEN = 'siakad_master_dosen_db';
+    const STORAGE_MATKUL = 'siakad_master_matkul_db';
+    const STORAGE_MHS = 'siakad_master_mahasiswa_db';
+    const STORAGE_DB_NILAI = 'siakad_db_nilai';
+    const STORAGE_ENROLLED = 'siakad_krs_enrolled_codes';
+
+    let listDosen = [];
+    let listMatkul = [];
+    let listMhs = [];
+    let currentMatkulObj = null;
+
+    function initHalamanNilai() {
+      listDosen = JSON.parse(localStorage.getItem(STORAGE_DOSEN) || '[]');
+      listMatkul = JSON.parse(localStorage.getItem(STORAGE_MATKUL) || '[]');
+      listMhs = JSON.parse(localStorage.getItem(STORAGE_MHS) || '[]');
+
+      // Isi Dropdown Dosen
+      const selDosen = document.getElementById('selectDosenAktif');
+      selDosen.innerHTML = '';
+      listDosen.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d.nama;
+        opt.innerText = `${d.nama} (${d.homebase})`;
+        selDosen.appendChild(opt);
+      });
+
+      muatDaftarMatkulDosen();
+    }
+
+    function muatDaftarMatkulDosen() {
+      const selectedDosenNama = document.getElementById('selectDosenAktif').value;
+      const selMatkul = document.getElementById('selectMatkulKelas');
+      selMatkul.innerHTML = '';
+
+      // Cari matkul yang diampu oleh dosen ini
+      const matkulDosen = listMatkul.filter(m => m.dosen === selectedDosenNama);
+
+      // Jika dosen belum punya matkul khusus, tampilkan semua matkul agar tidak kosong
+      const targetMatkul = matkulDosen.length > 0 ? matkulDosen : listMatkul;
+
+      targetMatkul.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = `${m.kode}__${m.kelas || 'Kelas A'}`;
+        opt.innerText = `${m.kode} - ${m.nama} (${m.kelas || 'Kelas A'})`;
+        selMatkul.appendChild(opt);
+      });
+
+      muatPesertaKelas();
+    }
+
+    function muatPesertaKelas() {
+      const selVal = document.getElementById('selectMatkulKelas').value;
+      if (!selVal) return;
+
+      const [kodeMk, kelasMk] = selVal.split('__');
+      currentMatkulObj = listMatkul.find(m => m.kode === kodeMk && (m.kelas || 'Kelas A') === kelasMk) || listMatkul.find(m => m.kode === kodeMk);
+
+      if (currentMatkulObj) {
+        document.getElementById('infoMatkulJadwal').innerText = `${currentMatkulObj.jadwal || '-'} (${currentMatkulObj.ruang || 'Lab'})`;
+        document.getElementById('infoMatkulSks').innerText = `${currentMatkulObj.sks} SKS • ${currentMatkulObj.sifat || 'Wajib'}`;
+      }
+
+      // Ambil Mahasiswa yang mengambil mata kuliah ini dan sesuai rombel kelasnya
+      const pesertaKelas = listMhs.filter(m => {
+        const enrolledCodes = JSON.parse(localStorage.getItem(`${STORAGE_ENROLLED}_${m.nim}`) || '[]');
+        const ambilMatkulIni = enrolledCodes.includes(kodeMk);
+        const cocokKelas = (m.kelas || 'Kelas A') === kelasMk;
+        return ambilMatkulIni && cocokKelas;
+      });
+
+      document.getElementById('infoTotalPeserta').innerText = `${pesertaKelas.length} Mahasiswa`;
+
+      // Ambil database nilai tersimpan
+      const dbNilai = JSON.parse(localStorage.getItem(STORAGE_DB_NILAI) || '[]');
+
+      const tbody = document.getElementById('tbodyPesertaNilai');
+      tbody.innerHTML = '';
+
+      if (pesertaKelas.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="10" class="py-10 text-center text-slate-400">
+              <div class="text-3xl mb-1">📭</div>
+              <p class="font-bold text-slate-700">Belum Ada Peserta di ${kelasMk}</p>
+              <p class="text-[11px] text-slate-500">Mahasiswa yang terdaftar di ${kelasMk} belum mengambil mata kuliah ini di halaman KRS.</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      pesertaKelas.forEach(m => {
+        // Cek apakah mahasiswa ini sudah punya riwayat nilai tersimpan
+        const nilaiRecord = dbNilai.find(n => n.nim === m.nim && n.kode === kodeMk && (n.kelas || 'Kelas A') === kelasMk);
+
+        const absen = nilaiRecord ? (nilaiRecord.absen ?? 85) : 85;
+        const tugas = nilaiRecord ? (nilaiRecord.tugas ?? 80) : 80;
+        const uts = nilaiRecord ? (nilaiRecord.uts ?? 75) : 75;
+        const uas = nilaiRecord ? (nilaiRecord.uas ?? 80) : 80;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-white/40 transition';
+        tr.id = `row-mhs-${m.nim}`;
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-mono font-bold text-[#0055A5]">${m.nim}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${m.nama}</td>
+          <td class="py-3 px-2 text-center">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">${m.kelas || 'Kelas A'}</span>
+          </td>
+          <td class="py-3 px-2 text-center">
+            <input type="number" min="0" max="100" value="${absen}" oninput="hitungRowNilai('${m.nim}')" class="input-absen-${m.nim} w-16 text-center rounded-lg border-slate-300 py-1 text-xs font-bold focus:ring-[#0055A5]">
+          </td>
+          <td class="py-3 px-2 text-center">
+            <input type="number" min="0" max="100" value="${tugas}" oninput="hitungRowNilai('${m.nim}')" class="input-tugas-${m.nim} w-16 text-center rounded-lg border-slate-300 py-1 text-xs font-bold focus:ring-[#0055A5]">
+          </td>
+          <td class="py-3 px-2 text-center">
+            <input type="number" min="0" max="100" value="${uts}" oninput="hitungRowNilai('${m.nim}')" class="input-uts-${m.nim} w-16 text-center rounded-lg border-slate-300 py-1 text-xs font-bold focus:ring-[#0055A5]">
+          </td>
+          <td class="py-3 px-2 text-center">
+            <input type="number" min="0" max="100" value="${uas}" oninput="hitungRowNilai('${m.nim}')" class="input-uas-${m.nim} w-16 text-center rounded-lg border-slate-300 py-1 text-xs font-bold focus:ring-[#0055A5]">
+          </td>
+          <td class="py-3 px-2 text-center font-black text-slate-900 text-sm" id="cell-akhir-${m.nim}">0</td>
+          <td class="py-3 px-2 text-center font-black text-sm" id="cell-grade-${m.nim}">-</td>
+          <td class="py-3 px-3 text-center" id="cell-status-${m.nim}">-</td>
+        `;
+        tbody.appendChild(tr);
+
+        hitungRowNilai(m.nim);
+      });
+    }
+
+    function hitungRowNilai(nim) {
+      const absen = parseFloat(document.querySelector(`.input-absen-${nim}`).value) || 0;
+      const tugas = parseFloat(document.querySelector(`.input-tugas-${nim}`).value) || 0;
+      const uts = parseFloat(document.querySelector(`.input-uts-${nim}`).value) || 0;
+      const uas = parseFloat(document.querySelector(`.input-uas-${nim}`).value) || 0;
+
+      // Rumus: 10% Absen + 20% Tugas + 35% UTS + 35% UAS
+      const nilaiAkhir = Math.round((absen * 0.1) + (tugas * 0.2) + (uts * 0.35) + (uas * 0.35));
+
+      let grade = 'E';
+      let bobot = 0.0;
+      let status = 'TIDAK LULUS';
+
+      if (nilaiAkhir >= 85) { grade = 'A'; bobot = 4.0; status = 'LULUS'; }
+      else if (nilaiAkhir >= 75) { grade = 'B+'; bobot = 3.5; status = 'LULUS'; }
+      else if (nilaiAkhir >= 68) { grade = 'B'; bobot = 3.0; status = 'LULUS'; }
+      else if (nilaiAkhir >= 60) { grade = 'C+'; bobot = 2.5; status = 'LULUS'; }
+      else if (nilaiAkhir >= 55) { grade = 'C'; bobot = 2.0; status = 'LULUS'; }
+      else if (nilaiAkhir >= 40) { grade = 'D'; bobot = 1.0; status = 'TIDAK LULUS'; }
+      else { grade = 'E'; bobot = 0.0; status = 'TIDAK LULUS'; }
+
+      document.getElementById(`cell-akhir-${nim}`).innerText = nilaiAkhir;
+
+      const cellGrade = document.getElementById(`cell-grade-${nim}`);
+      cellGrade.innerText = grade;
+      cellGrade.className = `py-3 px-2 text-center font-black text-sm ${status === 'LULUS' ? 'text-emerald-600' : 'text-rose-600'}`;
+
+      const cellStatus = document.getElementById(`cell-status-${nim}`);
+      if (status === 'LULUS') {
+        cellStatus.innerHTML = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">✓ LULUS</span>`;
+      } else {
+        cellStatus.innerHTML = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300">⚠️ TIDAK LULUS</span>`;
+      }
+    }
+
+    function simpanDanKunciSemuaNilai() {
+      if (!currentMatkulObj) return;
+
+      const selVal = document.getElementById('selectMatkulKelas').value;
+      const [kodeMk, kelasMk] = selVal.split('__');
+
+      let dbNilai = JSON.parse(localStorage.getItem(STORAGE_DB_NILAI) || '[]');
+
+      // Hapus data lama untuk mata kuliah dan rombel ini agar terbarui
+      dbNilai = dbNilai.filter(n => !(n.kode === kodeMk && (n.kelas || 'Kelas A') === kelasMk));
+
+      // Cari baris mahasiswa di tabel
+      const rows = document.querySelectorAll('#tbodyPesertaNilai tr[id^="row-mhs-"]');
+      if (rows.length === 0) {
+        alert('Tidak ada mahasiswa untuk dinilai pada kelas ini.');
+        return;
+      }
+
+      rows.forEach(tr => {
+        const nim = tr.id.replace('row-mhs-', '');
+        const mhs = listMhs.find(m => m.nim === nim);
+
+        const absen = parseFloat(document.querySelector(`.input-absen-${nim}`).value) || 0;
+        const tugas = parseFloat(document.querySelector(`.input-tugas-${nim}`).value) || 0;
+        const uts = parseFloat(document.querySelector(`.input-uts-${nim}`).value) || 0;
+        const uas = parseFloat(document.querySelector(`.input-uas-${nim}`).value) || 0;
+        const akhir = parseFloat(document.getElementById(`cell-akhir-${nim}`).innerText) || 0;
+        const grade = document.getElementById(`cell-grade-${nim}`).innerText;
+
+        let bobot = 0.0;
+        if (grade === 'A') bobot = 4.0;
+        else if (grade === 'B+') bobot = 3.5;
+        else if (grade === 'B') bobot = 3.0;
+        else if (grade === 'C+') bobot = 2.5;
+        else if (grade === 'C') bobot = 2.0;
+        else if (grade === 'D') bobot = 1.0;
+        else bobot = 0.0;
+
+        dbNilai.push({
+          nim: nim,
+          nama: mhs ? mhs.nama : 'Mahasiswa',
+          kode: kodeMk,
+          namaMatkul: currentMatkulObj.nama,
+          kelas: kelasMk,
+          sks: Number(currentMatkulObj.sks) || 3,
+          absen: absen,
+          tugas: tugas,
+          uts: uts,
+          uas: uas,
+          nilaiAkhir: akhir,
+          grade: grade,
+          bobot: bobot,
+          status: (akhir >= 55) ? 'LULUS' : 'TIDAK LULUS',
+          terbit: true
+        });
+      });
+
+      localStorage.setItem(STORAGE_DB_NILAI, JSON.stringify(dbNilai));
+      tampilkanToast(`✓ Seluruh nilai ${currentMatkulObj.nama} (${kelasMk}) resmi diterbitkan ke KHS!`);
+
+      document.getElementById('badgeStatusTerbit').className = 'text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-300';
+      document.getElementById('badgeStatusTerbit').innerText = '✓ Nilai Resmi Diterbitkan';
+    }
+
+    function tampilkanToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMsg').innerText = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    document.addEventListener('DOMContentLoaded', initHalamanNilai);
+  </script>
+  <script src="/js/siakad-sync.js"></script>
+</body>
+</html>
