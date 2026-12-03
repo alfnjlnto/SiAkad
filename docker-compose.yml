@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    image: siakad:latest
+    container_name: siakad
+    restart: unless-stopped
+    env_file:
+      - .env
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true
