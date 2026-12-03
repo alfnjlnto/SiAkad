@@ -52,14 +52,14 @@
     <aside class="w-[74px] shrink-0 sticky top-6 z-30">
       <div class="glass-sidebar rounded-[32px] py-6 px-3 flex flex-col items-center justify-between min-h-[calc(100vh-3rem)]">
         <div class="flex flex-col items-center gap-6 w-full">
-          <button onclick="window.toggleAppSwitcher && toggleAppSwitcher()" class="w-11 h-11 rounded-2xl flex items-center justify-center text-slate-600 hover:text-[#0055A5] hover:bg-white/60 transition cursor-pointer" type="button" title="Pindah Modul">
+          <a href="/portal" class="w-11 h-11 rounded-2xl flex items-center justify-center text-slate-600 hover:text-[#0055A5] hover:bg-white/60 transition cursor-pointer" title="Kembali ke Portal Modul">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <rect height="7" rx="2" width="7" x="3" y="3"></rect>
               <rect height="7" rx="2" width="7" x="14" y="3"></rect>
               <rect height="7" rx="2" width="7" x="3" y="14"></rect>
               <rect height="7" rx="2" width="7" x="14" y="14"></rect>
             </svg>
-          </button>
+          </a>
           
           <div class="w-8 h-[1px] bg-slate-300/60"></div>
           
@@ -72,6 +72,9 @@
             </a>
             <a href="/khs" class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-white/60 transition" title="Hasil Studi (KHS)">
               <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+            </a>
+            <a href="/modul-sim" class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-white/60 transition" title="Keuangan & Tagihan UKT">
+              <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
             </a>
             <a href="/portal" class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-white/60 transition" title="Kembali ke Portal 9 Modul">
               <svg class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"></path></svg>
