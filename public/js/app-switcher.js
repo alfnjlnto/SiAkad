@@ -185,8 +185,7 @@
 
   // Toggle Switcher Popover
   window.toggleAppSwitcher = function () {
-    const overlay = document.getElementById('appSwitcherOverlay');
-    if (overlay) overlay.classList.toggle('hidden');
+    window.location.href = '/portal';
   };
 
   document.addEventListener('keydown', (e) => {
